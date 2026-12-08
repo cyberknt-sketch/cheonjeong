@@ -2,10 +2,10 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="description" content="2004년부터 부산. 원료 선별부터 재건조까지, 출고 수분 4~7% · 월 25톤. 견본 문의 010-2398-2277">
+<meta name="description" content="1981년부터 2대 45년, 부산. 원료 선별부터 재건조까지, 출고 수분 4~7% · 월 25톤. 견본 문의 010-2398-2277">
 <meta property="og:type" content="website">
 <meta property="og:title" content="천정 — 고춧가루 제조 · 가공">
-<meta property="og:description" content="2004년부터 부산. 원료 선별부터 재건조까지, 출고 수분 4~7% · 월 25톤. 견본 문의 010-2398-2277">
+<meta property="og:description" content="1981년부터 2대 45년, 부산. 원료 선별부터 재건조까지, 출고 수분 4~7% · 월 25톤. 견본 문의 010-2398-2277">
 <!-- 카톡·문자 미리보기 그림. 인터넷에 올린 뒤 https://(주소)/preview.png 처럼 전체 주소로 고쳐야 카톡에 뜬다 -->
 <meta property="og:image" content="https://cyberknt-sketch.github.io/cheonjeong/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -238,12 +238,12 @@
   <canvas id="bloom" width="480" height="270"></canvas>
   <canvas id="dust" width="1920" height="1080"></canvas>
   <div id="flash"></div>
-  <div class="frame"><b>CHEONJEONG</b><span>고춧가루 제조 · 가공</span><i></i><span id="ttl">표지</span><span id="pg">01 / 08</span></div>
+  <div class="frame"><b>CHEONJEONG</b><span>고춧가루 제조 · 가공</span><i></i><span id="ttl">표지</span><span id="pg">01 / 09</span></div>
   <div class="ruler" id="ruler"><i></i></div>
 
-  <section class="scene" id="s1" data-w="2004" data-wy="520" data-t="표지" data-gx="1400" data-gy="520" data-hold="7000">
-    <div class="intro-tag">고춧가루 제조 · 가공<i></i>2004 · 부산</div>
-    <div class="kicker fade">2004년부터 · 부산</div>
+  <section class="scene" id="s1" data-w="1981" data-wy="520" data-t="표지" data-gx="1400" data-gy="520" data-hold="7000">
+    <div class="intro-tag">고춧가루 제조 · 가공<i></i>1981 · 부산</div>
+    <div class="kicker fade">1981년부터 · 2대 45년</div>
     <div><span class="mark"><img data-logo alt="천정"><i data-logo></i></span></div>
     <p class="lead fade d2">원료를 <em>가려내는 눈</em>,<br>끝까지 <em>말리는 공정</em></p>
     <div class="facts">
@@ -251,6 +251,18 @@
       <div class="fade d5"><u>제분 · 건조 설비</u><b><span data-n="15">0</span><small>대</small></b></div>
       <div class="fade d6"><u>월 생산 가능</u><b><span data-n="25">0</span><small>톤</small></b></div>
     </div>
+  </section>
+
+  <section class="scene" id="s9" data-w="45년" data-wy="470" data-t="연혁" data-gx="1400" data-gy="470" data-hold="6500">
+    <div class="kicker fade">연혁</div>
+    <h2><span class="split">고추 한길,</span><br><em class="split">2대 45년</em></h2>
+    <p class="lead fade d2">산지를 다녀 본 눈으로 원료를 고릅니다</p>
+    <div class="rows">
+      <div class="fade d3"><u>01</u><b>1대 · 1981</b><span>단동 · 길림 등 중국 산지 답사 · 분석</span></div>
+      <div class="fade d4"><u>02</u><b>수입 · 도매</b><span>건고추 직접 수입, 국내 건고추 도매</span></div>
+      <div class="fade d5"><u>03</u><b>2대 · 2004</b><span>기계 한 대로 고춧가루 제조 시작</span></div>
+    </div>
+    <div class="gain fade d7"><u>공장에서는</u><b>산지부터 아는 원료</b></div>
   </section>
 
   <section class="scene" id="s2" data-w="공장" data-wy="330" data-t="식품공장에는" data-gx="1440" data-gy="340" data-hold="7000">
@@ -300,7 +312,7 @@
 
   <section class="scene" id="s6" data-w="25톤" data-wy="520" data-t="생산 규모" data-gx="1400" data-gy="560" data-hold="4500">
     <div class="kicker fade">생산 규모</div>
-    <h2><span class="split">설비 3대에서 </span><em class="split">15대</em><span class="split">로</span></h2>
+    <h2><span class="split">설비 1대에서 </span><em class="split">15대</em><span class="split">로</span></h2>
     <p class="lead fade d2">많은 물량도 같은 품질로 맞춥니다</p>
     <div class="nums">
       <div class="fade d3"><b>2004</b><span>공장 가동</span></div>
@@ -395,6 +407,7 @@ function factory(g, cx, cy){                  // 톱니 지붕 공장
 }
 const DEFS = [
   { fx:1400, fy:520, rot:.50, make:()=>[ ...sample(g=>chili(g,1400,520,1.25,1.35,-.5),1,90), ...sample(g=>stem(g,1400,520,1.25,1.35,-.5),5,50) ] },
+  { fx:1400, fy:470, rot:.30, make:()=>sample(g=>{ g.font='700 340px Bahnschrift, Consolas, monospace'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('45',1400,470); },1,40) },   // 연혁: 2대 45년
   { fx:1440, fy:340, rot:.42, make:()=>sample(g=>factory(g,1440,360),1,80).map(p=>{ if(p.y<360) p.c = p.x>1585 ? 4 : 2; return p; }) },
   { fx:960, fy:610, rot:.07, make:()=>{                         // 공정: 왼쪽에서 오른쪽으로 흐르는 줄 + 마디 다섯 개
       const xs = [0,1,2,3,4].map(i=>174+i*337.6);
