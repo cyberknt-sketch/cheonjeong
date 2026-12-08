@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "천정 회사 소개",
+  "short_name": "천정 소개",
+  "description": "1981년부터 2대 45년, 부산 고춧가루 제조 · 가공 천정",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080504",
+  "theme_color": "#080504",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
