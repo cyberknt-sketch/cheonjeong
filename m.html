@@ -611,7 +611,7 @@ const wipe2 = document.getElementById('wipe2'), flash = document.getElementById(
 const calm = false;            // 움직임 줄이기 설정은 따르지 않는다(위 설명)
 let wordAnim = null;
 bar.innerHTML = scenes.map((_,i)=>`<div class="seg" data-i="${i}"><span><i></i></span></div>`).join('')
-  + '<button id="play">멈춤</button><button id="fs">전체 화면</button>';
+  + '<button id="play">멈춤</button><button id="share">공유</button><button id="fs">전체 화면</button>';
 const fills = [...bar.querySelectorAll('.seg i')];
 let cur = -1, t0 = 0, playing = true;
 const pad = n => String(n).padStart(2,'0');
@@ -690,11 +690,21 @@ function intro(sc){
   });
 }
 function fullscreen(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); }
+/* 공유 단추(2026-12-08 사장님): 휴대폰이면 카톡·문자 고르는 창, 안 되면 주소를 복사. 주소는 깃허브 첫 주소(휴대폰·PC 알아서 나뉨) */
+function shareIt(btn){
+  const url = 'https://cyberknt-sketch.github.io/cheonjeong/';
+  const data = {title:'천정 — 고춧가루 제조 · 가공', text:'천정 회사 소개입니다. 견본 문의 010-2398-2277', url};
+  if(navigator.share){ navigator.share(data).catch(()=>{}); return; }
+  const done = () => { btn.textContent = '주소 복사됨'; setTimeout(()=>btn.textContent = '공유', 2000); };
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(done, ()=>prompt('이 주소를 복사해 보내세요', url));
+  else prompt('이 주소를 복사해 보내세요', url);
+}
 bar.addEventListener('click', e=>{
   e.stopPropagation();
   const s = e.target.closest('.seg'); if(s){ go(Number(s.dataset.i)); return; }
   if(e.target.id==='play'){ playing = !playing; e.target.textContent = playing ? '멈춤' : '재생'; t0 = performance.now(); }
   if(e.target.id==='fs') fullscreen();
+  if(e.target.id==='share') shareIt(e.target);
 });
 stage.addEventListener('click', ()=>go(cur+1));
 addEventListener('keydown', e=>{
