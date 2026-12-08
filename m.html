@@ -233,11 +233,23 @@
   .bar .seg{flex:1; height:16px; display:flex; align-items:center; cursor:pointer}
   .bar .seg span{display:block; width:100%; height:3px; background:var(--rule); border-radius:2px; overflow:hidden}
   .bar .seg i{display:block; height:100%; width:0; background:var(--cream)}
-  .bar button{margin-left:8px; font:inherit; font-size:20px; font-weight:700; color:var(--cream); background:none;
-    border:1px solid var(--rule); border-radius:8px; padding:8px 16px; cursor:pointer}
-  .bar button:first-of-type{margin-left:16px}
-  .bar button:hover{background:rgba(245,236,221,.08)}
-  .bar button:focus-visible{outline:2px solid var(--cream); outline-offset:2px}
+  /* 아래 단추(2026-12-08 사장님 "진짜 단추처럼, 화면 분위기에 맞게"): 금테 둥근 단추 + 그림, 공유는 붉은 단추 */
+  .bar button{margin-left:10px; display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 22px 0 18px;
+    font-family:"Noto Sans KR",sans-serif; font-size:21px; font-weight:700; letter-spacing:-.01em; white-space:nowrap;
+    color:var(--cream); background:linear-gradient(180deg,rgba(245,236,221,.10),rgba(245,236,221,.03));
+    border:1.5px solid rgba(209,165,106,.65); border-radius:999px; cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.45);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:transform .12s, background .2s, box-shadow .2s}
+  .bar button svg{width:1.05em; height:1.05em; flex:none; pointer-events:none}
+  .bar button span{pointer-events:none}
+  .bar button:first-of-type{margin-left:22px}
+  .bar button:hover{background:linear-gradient(180deg,rgba(209,165,106,.28),rgba(209,165,106,.10)); border-color:var(--gold)}
+  .bar button:active{transform:scale(.95)}
+  .bar button:focus-visible{outline:2px solid var(--cream); outline-offset:3px}
+  .bar #share{color:#fff; border:1.5px solid rgba(255,190,150,.55);
+    background:linear-gradient(180deg,#f4592f 0%,#d42f14 55%,#b51f0c 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 8px 26px rgba(240,64,31,.45)}
+  .bar #share:hover{background:linear-gradient(180deg,#ff6a3d 0%,#e2371a 55%,#c2250f 100%)}
 
   /* 이 PC는 윈도우 '애니메이션 효과'가 꺼져 있어(움직임 줄이기) 그 설정을 따르면 글자·로고 연출이 다 빠진다.
      홍보용 화면이라 그 설정과 상관없이 움직이게 한다(샘플 7까지는 이 설정 때문에 글자가 그냥 나타났음). */
@@ -298,8 +310,10 @@
   .contact .tel{font-size:54px}
   .contact .rep{font-size:32px}
   /* 아래 띠 — 전체 화면 단추는 휴대폰에서 잘 안 되므로 뺀다 */
-  .bar{left:72px; right:72px; bottom:72px}
-  .bar button{font-size:26px; padding:10px 20px}
+  .bar{left:60px; right:60px; bottom:58px}
+  .bar button{height:88px; font-size:36px; gap:14px; padding:0 36px 0 30px; border-width:2px}
+  .bar button:first-of-type{margin-left:26px}
+  .bar #share{padding:0 40px 0 32px}
   #fs{display:none}
 </style>
 
@@ -625,8 +639,15 @@ const ruler = document.getElementById('ruler'), word = document.getElementById('
 const wipe2 = document.getElementById('wipe2'), flash = document.getElementById('flash');
 const calm = false;            // 움직임 줄이기 설정은 따르지 않는다(위 설명)
 let wordAnim = null;
+/* 단추 그림(선 그림, 글자색을 따라감) */
+const ICO = {
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>',
+  fs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+};
 bar.innerHTML = scenes.map((_,i)=>`<div class="seg" data-i="${i}"><span><i></i></span></div>`).join('')
-  + '<button id="play">멈춤</button><button id="share">공유</button><button id="fs">전체 화면</button>';
+  + '<button id="play">' + ICO.pause + '<span>멈춤</span></button><button id="share">' + ICO.share + '<span>공유하기</span></button><button id="fs">' + ICO.fs + '<span>전체 화면</span></button>';
 const fills = [...bar.querySelectorAll('.seg i')];
 let cur = -1, t0 = 0, playing = true;
 const pad = n => String(n).padStart(2,'0');
@@ -710,16 +731,17 @@ function shareIt(btn){
   const url = 'https://cyberknt-sketch.github.io/cheonjeong/';
   const data = {title:'천정 — 고춧가루 제조 · 가공', text:'천정 회사 소개입니다. 견본 문의 010-2398-2277', url};
   if(navigator.share){ navigator.share(data).catch(()=>{}); return; }
-  const done = () => { btn.textContent = '주소 복사됨'; setTimeout(()=>btn.textContent = '공유', 2000); };
+  const lab = btn.querySelector('span'), done = () => { lab.textContent = '주소 복사됨'; setTimeout(()=>lab.textContent = '공유하기', 2000); };
   if(navigator.clipboard) navigator.clipboard.writeText(url).then(done, ()=>prompt('이 주소를 복사해 보내세요', url));
   else prompt('이 주소를 복사해 보내세요', url);
 }
 bar.addEventListener('click', e=>{
   e.stopPropagation();
   const s = e.target.closest('.seg'); if(s){ go(Number(s.dataset.i)); return; }
-  if(e.target.id==='play'){ playing = !playing; e.target.textContent = playing ? '멈춤' : '재생'; t0 = performance.now(); }
-  if(e.target.id==='fs') fullscreen();
-  if(e.target.id==='share') shareIt(e.target);
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.id==='play'){ playing = !playing; b.innerHTML = playing ? ICO.pause + '<span>멈춤</span>' : ICO.play + '<span>재생</span>'; t0 = performance.now(); }
+  if(b.id==='fs') fullscreen();
+  if(b.id==='share') shareIt(b);
 });
 stage.addEventListener('click', ()=>go(cur+1));
 addEventListener('keydown', e=>{
