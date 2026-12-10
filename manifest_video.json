@@ -1,0 +1,16 @@
+{
+  "id": "/cheonjeong/video.html",
+  "name": "천정 회사 소개 영상",
+  "short_name": "천정 영상",
+  "description": "고춧가루 전문 제조 기업 천정 — 회사 소개 영상",
+  "start_url": "video.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1a14",
+  "theme_color": "#0f1a14",
+  "lang": "ko",
+  "icons": [
+    { "src": "video-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "video-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
