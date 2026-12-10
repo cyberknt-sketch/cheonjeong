@@ -19,16 +19,53 @@
   .hit{position:absolute;top:90.6%;height:8.6%;-webkit-tap-highlight-color:rgba(255,255,255,.25);border-radius:14px}
   #call{left:5.3%;width:32.2%}
   #samp{left:39.2%;width:55.8%}
+  #box:has(#end.small) #samp{left:43.3%;width:51.7%}
   #play{position:absolute;inset:0 0 12% 0;display:flex;align-items:center;justify-content:center;cursor:pointer}
   #play i{width:84px;height:84px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
   #play i::after{content:"";margin-left:8px;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
   #play.on i{display:none}
+  /* 끝 화면(55.6초~) 전화 안내 — 크기는 영상 720 기준 u 단위 */
+  #end{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
+  #end.on{opacity:1}
+  #face{position:absolute;left:calc(var(--u)*38);top:calc(var(--u)*1178);width:calc(var(--u)*232);height:calc(var(--u)*78);box-sizing:border-box;
+    background:#fff;border:calc(var(--u)*3) solid #28583c;border-radius:calc(var(--u)*39);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);
+    font:800 calc(var(--u)*25)/1 "Noto Sans KR","Malgun Gothic",sans-serif;color:#28583c;letter-spacing:-.02em}
+  #face svg{width:calc(var(--u)*24);height:calc(var(--u)*24)}
+  #ring{position:absolute;left:calc(var(--u)*20);top:calc(var(--u)*1158);width:calc(var(--u)*268);height:calc(var(--u)*118);overflow:visible}
+  #ring g{transform-origin:50px 50px;animation:spin 2.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #tip{position:absolute;left:calc(var(--u)*44);top:calc(var(--u)*1098);padding:calc(var(--u)*7) calc(var(--u)*14);border-radius:calc(var(--u)*20);
+    background:#a33b28;color:#fff;font:800 calc(var(--u)*21)/1 "Noto Sans KR","Malgun Gothic",sans-serif;white-space:nowrap;box-shadow:0 calc(var(--u)*4) calc(var(--u)*10) rgba(0,0,0,.25);
+    animation:bob 1s ease-in-out infinite}
+  #tip::after{content:"";position:absolute;left:50%;bottom:calc(var(--u)*-10);margin-left:calc(var(--u)*-10);border-top:calc(var(--u)*11) solid #a33b28;border-left:calc(var(--u)*10) solid transparent;border-right:calc(var(--u)*10) solid transparent}
+  /* 영상 속 단추 줄을 같은 색 판으로 덮고, 견본 단추를 새로 그려 화살표 자리만큼 줄임 */
+  #patch{position:absolute;left:0;width:100%;top:calc(var(--u)*1166);bottom:0;background:linear-gradient(180deg,rgb(233,232,225),rgb(239,240,233))}
+  #sbtn{position:absolute;top:calc(var(--u)*1178);height:calc(var(--u)*78);left:calc(var(--u)*282);width:calc(var(--u)*402);box-sizing:border-box;border-radius:calc(var(--u)*39);
+    background:linear-gradient(180deg,#c24a33,#a33b28);color:#fff;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);
+    font:800 calc(var(--u)*30)/1 "Noto Sans KR","Malgun Gothic",sans-serif;box-shadow:0 calc(var(--u)*5) calc(var(--u)*13) rgba(163,59,40,.35);
+    transition:left .6s cubic-bezier(.3,1.4,.5,1),width .6s cubic-bezier(.3,1.4,.5,1)}
+  #sbtn svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
+  #end.small #sbtn{left:calc(var(--u)*312);width:calc(var(--u)*372);animation:glow 1.6s ease-in-out .6s infinite}
+  @keyframes glow{50%{box-shadow:0 0 0 calc(var(--u)*8) rgba(163,59,40,.18),0 calc(var(--u)*5) calc(var(--u)*13) rgba(163,59,40,.35)}}
+  #ring,#tip{opacity:0;transition:opacity .4s .35s}
+  #end.small #ring,#end.small #tip{opacity:1}
+  @keyframes bob{50%{transform:translateY(calc(var(--u)*6))}}
 </style>
 </head>
 <body>
 <div id="box">
   <video id="v" src="company_video.mp4" poster="company_video_preview.jpg" playsinline preload="metadata"></video>
   <div id="play"><i></i></div>
+  <div id="end">
+    <div id="patch"></div>
+    <div id="sbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>견본 요청</div>
+    <div id="face"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>010-2398-2277</div>
+    <svg id="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><g>
+      <path d="M50 4 A46 46 0 1 1 8 31" fill="none" stroke="#a33b28" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M2 34 L10 22 L14 37 Z" fill="#a33b28"/>
+    </g></svg>
+    <div id="tip">누르면 바로 통화</div>
+  </div>
   <a class="hit" id="call" href="tel:010-2398-2277" aria-label="전화 상담"></a>
   <a class="hit" id="samp" href="sms:01023982277" aria-label="견본 요청"></a>
 </div>
@@ -38,7 +75,16 @@
   document.getElementById('samp').href = 'sms:01023982277' + (/iPhone|iPad/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(SMS);
   play.onclick = () => { if(v.paused){ if(v.ended) v.currentTime = 0; v.play(); } else v.pause(); };
   v.onplay = () => play.classList.add('on');
-  v.onpause = () => play.classList.remove('on');
+  v.onpause = () => { if(!v.ended) play.classList.remove('on'); };
+  const box = document.getElementById('box'), end = document.getElementById('end'), END_T = 55.9;
+  const size = () => box.style.setProperty('--u', box.clientWidth / 720 + 'px');
+  addEventListener('resize', size); size();
+  let tm = 0;
+  const tick = () => { const on = v.ended || v.currentTime >= END_T;
+    if(on !== end.classList.contains('on')){ end.classList.toggle('on', on); clearTimeout(tm);
+      if(on) tm = setTimeout(() => end.classList.add('small'), 500); else end.classList.remove('small'); }
+    requestAnimationFrame(tick); };
+  tick();
 </script>
 </body>
 </html>
