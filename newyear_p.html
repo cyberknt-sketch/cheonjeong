@@ -19,20 +19,30 @@
   #play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
   #play i{width:92px;height:92px;border-radius:50%;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center}
   #play i::after{content:"";margin-left:9px;border-left:32px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent}
-  #play.on i{display:none}
+  #first{position:absolute;inset:0;background:#000 url(newyear_p_first.jpg) center/contain no-repeat}
+  #box.started #first{display:none}
+  #play{flex-direction:column;gap:30px;text-align:center}
+  #play em,#play b{font-style:normal;color:#fff;font-family:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",serif;text-shadow:0 2px 12px #000}
+  #play em{font-size:25px;line-height:1.7;font-weight:500;letter-spacing:.03em;margin-bottom:8px}
+  #play em small{display:block;font-size:17px;color:#ffe2aa;letter-spacing:.12em;margin-bottom:10px}
+  #play b{font-size:17px;font-weight:400;letter-spacing:.06em;opacity:.8}
+  #play.on i,#play.on b,#play.on em,#box.started #play b,#box.started #play em{display:none}
+  video{opacity:0}
+  #box.started video{opacity:1}
 </style>
 </head>
 <body>
 <div id="box">
-  <video id="v" src="newyear_p.mp4" poster="newyear_p_poster.jpg" playsinline preload="auto"></video>
-  <div id="play"><i></i></div>
+  <video id="v" src="newyear_p.mp4" playsinline preload="auto"></video>
+  <div id="first"></div>
+  <div id="play"><em><small>한 해의 끝에서</small>전하고 싶은 말이<br>있습니다</em><i></i><b>재생 버튼을 눌러 주세요</b></div>
 </div>
 <script>
   // 화면을 누르면 전체 화면으로 재생, 다시 누르면 멈춤. 끝나면 마지막 장면에 머문다.
   const v = document.getElementById('v'), play = document.getElementById('play'), box = document.getElementById('box');
   const full = () => { try { const f = box.requestFullscreen || box.webkitRequestFullscreen; if (f && !document.fullscreenElement) { const p = f.call(box); if (p && p.catch) p.catch(() => {}); } } catch (e) {} };
   play.onclick = () => { if (v.paused) { if (v.ended) v.currentTime = 0; full(); v.play(); } else v.pause(); };
-  v.onplay = () => play.classList.add('on');
+  v.onplay = () => { box.classList.add('started'); play.classList.add('on'); };
   v.onpause = () => { if (!v.ended) play.classList.remove('on'); };
   v.onended = () => { v.currentTime = Math.max(0, v.duration - 2.5); play.classList.remove('on'); };
 </script>
