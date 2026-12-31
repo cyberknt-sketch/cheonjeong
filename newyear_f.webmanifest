@@ -1,0 +1,25 @@
+{
+  "id": "/cheonjeong/newyear_f.html",
+  "name": "올해도 고생 많았다",
+  "short_name": "새해 인사",
+  "start_url": "newyear_f.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "newyear_f-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "newyear_f-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
